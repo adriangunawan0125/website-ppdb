@@ -28,7 +28,7 @@ Route::prefix('admin')->name('admin.')->group(function() {
     // Routes for managing students, under the auth:admin middleware
     Route::middleware('auth:admin')->group(function() {
         // Move this line inside the middleware group
-        Route::get('/students', [StudentController::class, 'index'])->name('students.index');
+       
         Route::get('students', [AdminController::class, 'index'])->name('students.index');
         Route::post('students/verify/{id}', [AdminController::class, 'verify'])->name('students.verify');
         Route::get('students/download/{id}', [AdminController::class, 'downloadPrestasi'])->name('students.download');
@@ -39,3 +39,8 @@ Route::prefix('admin')->name('admin.')->group(function() {
         Route::post('logout', [AdminController::class, 'logout'])->name('logout');
     });
 });
+
+use App\Http\Controllers\ExportController;
+
+Route::get('/export-excel', [ExportController::class, 'export'])->name('export.excel');
+

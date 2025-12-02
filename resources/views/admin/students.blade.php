@@ -52,11 +52,13 @@
                                 @method('DELETE')
                                 <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Yakin ingin menghapus?')">Hapus</button>
                             </form>
+
                         </td>
                     </tr>
                 @endforeach
             </tbody>
         </table>
+        <a href="{{ route('export.excel') }}" class="btn btn-success fw-bold">Export Excel</a>
     </div>
     
     <div class="d-flex justify-content-center mt-3">

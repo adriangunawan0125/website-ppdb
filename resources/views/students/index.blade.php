@@ -14,8 +14,24 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="nisn" class="form-label">NISN</label>
-                    <input type="number" class="form-control" id="nisn" name="nisn" placeholder="Masukkan NISN 10 Digit" required>
+                    <input type="text" class="form-control" id="nisn" name="nisn" placeholder="Masukkan NISN (10 Digit)" required oninput="limitNISN(this)" maxlength="10">
                 </div>
+                
+                <script>
+                function limitNISN(input) {
+                    input.value = input.value.replace(/\D/g, ''); // Hanya angka (hapus huruf & karakter lain)
+                    if (input.value.length > 10) {
+                        input.value = input.value.slice(0, 10); // Batasi maksimal 10 digit
+                    }
+                }
+                function limitNik(input) {
+                    input.value = input.value.replace(/\D/g, ''); // Hanya angka (hapus huruf & karakter lain)
+                    if (input.value.length > 16) {
+                        input.value = input.value.slice(0, 16); // Batasi maksimal 10 digit
+                    }
+                }
+                </script>
+                
                 <div class="col-md-6">
                     <label for="nama_lengkap" class="form-label">Nama Lengkap</label>
                     <input type="text" class="form-control" id="nama_lengkap" name="nama_lengkap" placeholder="Masukkan Nama Lengkap" required>
@@ -24,11 +40,11 @@
             <div class="row mb-3">
                 <div class="col-md-6">
                     <label for="no_kk" class="form-label">No KK</label>
-                    <input type="number" class="form-control" id="no_kk" name="no_kk" placeholder="Masukkan No KK 16 Digit" required>
+                    <input type="number" class="form-control" id="no_kk" name="no_kk" placeholder="Masukkan No KK 16 Digit" required oninput="limitNik(this)" maxlength="16">
                 </div>
                 <div class="col-md-6">
                     <label for="nik" class="form-label">NIK</label>
-                    <input type="number" class="form-control" id="nik" name="nik" placeholder="Masukkan NIK 16 Digit" required>
+                    <input type="number" class="form-control" id="nik" name="nik" placeholder="Masukkan NIK 16 Digit" required oninput="limitNik(this)" maxlength="16">
                 </div>
             </div>
             <div class="row mb-3">
@@ -98,7 +114,7 @@
                 <div class="col-md-12">
                     <label class="form-label">Program Pilihan</label>
                     <div class="form-check">
-                        <input class="form-check-input" type="radio" id="mts" name="program_pilihan" value="MTs" required>
+                        <input class="form-check-input" type="radio" id="mts" name="program_pilihan" value="MTS" required>
                         <label class="form-check-label" for="mts">MTs</label>
                     </div>
                     <div class="form-check">

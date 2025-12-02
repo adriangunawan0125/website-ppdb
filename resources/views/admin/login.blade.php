@@ -21,7 +21,7 @@
                     </div>
                     <div class="mb-5 text-start">
                         <label for="password" class="form-label">PASSWORD</label>
-                        <input type="password" name="password" class="form-control" id="password" required style="padding-left: 10px; padding-right: 10px;">
+                        <input type="text" name="password" class="form-control" id="password" required style="padding-left: 10px; padding-right: 10px;">
                     </div>
                     <button type="submit" class="mb-3 btn btn-success fw-bold btn-lg w-50">LOGIN</button>
                 </form>

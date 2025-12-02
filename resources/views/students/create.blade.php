@@ -94,7 +94,7 @@
                 <div class="col-md-12">
                     <label class="form-label">Program Pilihan</label>
                     <div class="form-check">
-                        <input class="form-check-input" type="radio" id="mts" name="program_pilihan" value="MTs" required>
+                        <input class="form-check-input" type="radio" id="mts" name="program_pilihan" value="MTS" required>
                         <label class="form-check-label" for="mts">MTs</label>
                     </div>
                     <div class="form-check">
